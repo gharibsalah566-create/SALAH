@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Confession for Maryem</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #fff5f5);
+            color: #d63384;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 90%;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .question {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            transition: opacity 0.5s ease;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-family: 'Brush Script MT', cursive;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            animation: shimmer 2s infinite alternate;
+        }
+
+        @keyframes shimmer {
+            0% { text-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(255, 105, 180, 0.8); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            transition: opacity 0.5s ease;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes {
+            background: linear-gradient(45deg, #90ee90, #32cd32);
+            color: white;
+        }
+
+        .yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .no {
+            background: linear-gradient(45deg, #ff6b9d, #ff4757);
+            color: white;
+            transition: all 0.5s ease;
+        }
+
+        .no:hover {
+            transform: scale(1.05);
+        }
+
+        .celebration {
+            display: none;
+            font-size: 1.5rem;
+            color: #d63384;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+            animation: pop 0.5s ease-out;
+            line-height: 1.6;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: float 3s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.5rem;
+            }
+            .name {
+                font-size: 2rem;
+            }
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            .celebration {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question">
+            <span class="name">Maryem</span>… will you be my Valentine?
+        </div>
+        <div class="buttons">
+            <button class="yes">Yes 💚</button>
+            <button class="no">No ❤️</button>
+        </div>
+        <div class="celebration">
+            Yaaay Maryem! 💕 I knew it!<br>
+            You’re honestly the best person I’ve ever talked to.<br>
+            From Algeria 🇩🇿 to Morocco 🇲🇦…<br>
+            distance means nothing when the vibe is this real.
+        </div>
+        <div class="hearts"></div>
+    </div>
+
+    <script>
+        const noButton = document.querySelector('.no');
+        const yesButton = document.querySelector('.yes');
+        const question = document.querySelector('.question');
+        const buttons = document.querySelector('.buttons');
+        const celebration = document.querySelector('.celebration');
+        const heartsContainer = document.querySelector('.hearts');
+
+        function moveNoButton() {
+            noButton.style.position = 'absolute';
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const buttonWidth = noButton.offsetWidth;
+            const buttonHeight = noButton.offsetHeight;
+
+            const maxX = viewportWidth - buttonWidth;
+            const maxY = viewportHeight - buttonHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        noButton.addEventListener('mouseenter', moveNoButton);
+        noButton.addEventListener('click', moveNoButton);
+        noButton.addEventListener('touchstart', moveNoButton); // For mobile
+
+        yesButton.addEventListener('click', () => {
+            question.style.opacity = '0';
+            buttons.style.opacity = '0';
+            setTimeout(() => {
+                question.style.display = 'none';
+                buttons.style.display = 'none';
+                celebration.style.display = 'block';
+            }, 500);
+
+            // Add floating hearts
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
